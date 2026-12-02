@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منظومة الكشف وتنصيب المحولات</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mut:#6b7686;--pr:#1d5fd1;--bd:#d9dfe8;--ov:rgba(20,28,40,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b1;--pr:#5b9bff;--bd:#2b3544;--ov:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#1a212b;--tx:#e8edf3;--mut:#93a0b1;--pr:#5b9bff;--bd:#2b3544;--ov:rgba(0,0,0,.6)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+h1,h2,h3{margin:0 0 10px}h1{font-size:22px}h2{font-size:18px}h3{font-size:15px}
+p.m{color:var(--mut);margin:0 0 12px;font-size:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+button{padding:10px 16px;border:0;border-radius:9px;background:var(--pr);color:#fff;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--pr);border:1px solid var(--pr)}
+button.d{background:#c0392b}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{white-space:nowrap}
+.tr{border:1px dashed var(--bd);border-radius:11px;padding:12px;margin:10px 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+.hide{display:none!important}
+#ov{position:fixed;inset:0;z-index:50;background:var(--ov);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+#ov .box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;max-width:380px;width:100%}
+.ck{display:flex;gap:10px;align-items:center;margin:14px 0;color:var(--tx);font-size:14px}
+.ck input{width:20px;height:20px}
+.err{color:#c0392b;font-size:13px;min-height:18px}
+.tr>summary,.mt>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;font-size:15px}
+.tr>summary,.mt>summary{list-style:none}
+.tr>summary::-webkit-details-marker,.mt>summary::-webkit-details-marker{display:none}
+.tr>summary::after,.mt>summary::after{content:"⌄";font-size:24px;line-height:1;color:var(--pr);padding:0 6px}
+.tr[open]>summary::after,.mt[open]>summary::after{content:"⌃"}
+.delb{width:100%;margin-top:12px}
+:root{--bg:#eef1f8;--card:rgba(255,255,255,.55);--tx:#1c1c1e;--mut:#6e6e73;--pr:#0a84ff;--bd:rgba(255,255,255,.7);--ov:rgba(0,0,0,.25);--fld:rgba(120,120,128,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d14;--card:rgba(44,44,52,.5);--tx:#f5f5f7;--mut:#a1a1a8;--pr:#0a84ff;--bd:rgba(255,255,255,.14);--ov:rgba(0,0,0,.5);--fld:rgba(255,255,255,.09)}}
+:root[data-theme="dark"]{--bg:#0b0d14;--card:rgba(44,44,52,.5);--tx:#f5f5f7;--mut:#a1a1a8;--pr:#0a84ff;--bd:rgba(255,255,255,.14);--ov:rgba(0,0,0,.5);--fld:rgba(255,255,255,.09)}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Tahoma,sans-serif;min-height:100vh;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 35% at 15% 10%,rgba(10,132,255,.38),transparent),radial-gradient(35% 30% at 85% 25%,rgba(191,90,242,.30),transparent),radial-gradient(40% 35% at 65% 95%,rgba(48,209,88,.26),transparent)}
+.card,.box,.tr,.mt,.tabs,.toast{background:var(--card);border:1px solid var(--bd);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.35)}
+.card,.box{border-radius:26px}
+.tr{border-radius:20px;border-style:solid}
+.mt{border-radius:16px;background:var(--fld)}
+input,select{background:var(--fld);border:1px solid transparent;border-radius:13px;padding:12px}
+input:focus,select:focus{outline:2px solid var(--pr)}
+button{border-radius:999px;padding:11px 20px;font-weight:600}
+button.g{background:var(--fld);color:var(--pr);border:0}
+button.d{background:rgba(255,69,58,.15);color:#ff453a}
+.tabs{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:20;margin:0;padding:6px;border-radius:999px;max-width:calc(100% - 20px)}
+.tabs button{padding:9px 15px}
+.wrap{padding-bottom:110px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;padding:11px 20px;border-radius:999px;font-size:14px}
+.mt{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px;display:block}
+.pv{display:block;max-width:100%;max-height:160px;border-radius:8px;margin-top:6px}
+input[type=file]{padding:6px}
+</style>
+</head>
+<body>
+
+<div id="ov">
+  <div class="box">
+    <h2>📍 خدمات الموقع</h2>
+    <p class="m">هذا الموقع يحتاج إلى خدمات الموقع لتوثيق الكشف وتسجيل الدخول، ولإظهار مكانك للمشرف أثناء العمل وأنت مسجّل الدخول.</p>
+    <label class="ck"><input type="checkbox" id="agree"> أوافق على استخدام خدمات الموقع</label>
+    <button id="okBtn" disabled style="width:100%">متابعة</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="loginV" class="card hide">
+    <h1>⚡ تسجيل الدخول</h1>
+    <p class="m">منظومة الكشف وتنصيب المحولات</p>
+    <label>اسم المستخدم</label><input id="lu" autocomplete="username">
+    <label>كلمة المرور</label><input id="lp" type="password" autocomplete="current-password">
+    <div class="err" id="le"></div>
+    <button id="lb" style="width:100%">دخول</button>
+  </div>
+
+  <div id="appV" class="hide">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h1>⚡ المحولات والمقاييس</h1><button class="g" id="out">خروج</button>
+    </div>
+    <div class="tabs">
+      <button data-t="form">استمارة جديدة</button>
+      <button class="g" data-t="rec">السجل</button>
+      <button class="g" data-t="log">سجل الدخول</button>
+      <button class="g admin" data-t="usr">المستخدمون</button>
+    </div>
+
+    <div id="t-form" class="card">
+      <h2>استمارة كشف جديدة</h2>
+      <p class="m">أدخل البيانات ثم أضف المحولات والمقاييس.</p>
+      <h3>معلومات الموقع</h3>
+      <label>الاسم التجاري</label><input id="f-biz">
+      <label>اسم المالك أو المسؤول</label><input id="f-own">
+      <label>رقم الهاتف</label><input id="f-ph" type="tel">
+      <label>المدينة / المنطقة</label><input id="f-city">
+      <div class="row">
+        <div><label>خط العرض</label><input id="f-lat" inputmode="decimal"></div>
+        <div><label>خط الطول</label><input id="f-lng" inputmode="decimal"></div>
+      </div>
+      <button class="g" id="getLoc" type="button" style="width:100%;margin-top:10px">📍 جلب الإحداثيات</button>
+      <div class="err" id="locMsg" style="color:var(--mut)"></div>
+      <h3 style="margin-top:16px">المحولات</h3>
+      <div id="trs"></div>
+      <button class="g" id="addT">+ إضافة محولة</button>
+      <div class="err" id="fe" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:6px"><button id="save">💾 حفظ</button><button id="send">📤 إرسال</button></div>
+      <button class="g" id="newF" type="button" style="width:100%;margin-top:8px">+ استمارة جديدة فارغة</button>
+    </div>
+
+    <div id="t-rec" class="card hide"><h2>السجل</h2><p class="m">كل الاستمارات المحفوظة.</p><div id="recList"></div></div>
+
+    <div id="t-log" class="card hide"><h2>سجل الدخول</h2><p class="m">يوم ووقت دخول وخروج كل موظف مع إحداثياتهما.</p>
+      <button class="g" id="liveBtn" type="button" style="width:100%">📍 جلب الإحداثيات الآن</button>
+      <div id="liveOut" style="margin:8px 0;font-size:14px"></div>
+      <div class="tw"><table><thead><tr><th>الموظف</th><th>اليوم والتاريخ</th><th>وقت الدخول</th><th>إحداثيات الدخول</th><th>وقت الخروج</th><th>إحداثيات الخروج</th></tr></thead><tbody id="logB"></tbody></table></div></div>
+
+    <div id="t-usr" class="card hide"><h2>المستخدمون</h2><p class="m">أنشئ حسابات الموظفين وحدد صلاحياتهم.</p>
+      <label>الاسم الكامل</label><input id="u-n">
+      <label>البريد الإلكتروني</label><input id="u-e" type="email">
+      <label>اسم المستخدم</label><input id="u-u">
+      <label>كلمة المرور</label><input id="u-p" type="password">
+      <label>الصلاحية</label><select id="u-r"><option value="employee">موظف</option><option value="admin">مدير</option></select>
+      <div class="err" id="ue"></div>
+      <button id="uAdd" style="width:100%">إضافة مستخدم</button>
+      <div class="tw" style="margin-top:12px"><table><thead><tr><th>الاسم</th><th>اسم المستخدم</th><th>الصلاحية</th><th></th></tr></thead><tbody id="uB"></tbody></table></div>
+      <h3 style="margin-top:18px">الربط مع Google Sheet</h3>
+      <label>رابط Apps Script</label><input id="sheetUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+      <button class="g" id="sheetSave" style="width:100%;margin-top:8px">حفظ الرابط</button></div>
+  </div>
+</div>
+
+<script>
+const CAPS=[100,250,400,630,1000,1250,1600,2000,2500,3000,5000];
+const CATS=["تجاري","صناعي","منزلي","زراعي","حكومي"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mem={};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):(k in mem?mem[k]:d)}catch(e){return k in mem?mem[k]:d}};
+const sv=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let me=null,geo=null;
+const SHEET_URL="",SHEET_KEY=""; /* الصق رابط Apps Script والمفتاح هنا قبل النشر على استضافتك */
+const sheetUrl=()=>ld("sheetUrl","")||SHEET_URL;
+
+/* Consent overlay */
+$("agree").onchange=e=>$("okBtn").disabled=!e.target.checked;
+$("okBtn").onclick=()=>{
+  $("ov").remove();
+  try{navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude}},()=>{},{timeout:8000})}catch(e){}
+  $("loginV").classList.remove("hide");
+};
+
+function getPos(ms=7000){
+  const p=new Promise(res=>{
+    if(!navigator.geolocation)return res(null);
+    navigator.geolocation.getCurrentPosition(q=>res({lat:+q.coords.latitude.toFixed(6),lng:+q.coords.longitude.toFixed(6)}),()=>res(null),{enableHighAccuracy:true,timeout:ms,maximumAge:0});
+  });
+  return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms+500))]);
+}
+let sess=null,pingT=null;
+async function ping(){
+  const url=sheetUrl();if(!url||!me)return;
+  const g=await getPos(8000);if(!g||!me)return;geo=g;
+  try{await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:SHEET_KEY,action:"ping",user:me.user,name:me.name,lat:g.lat,lng:g.lng})})}catch(e){}
+}
+function startPing(){clearInterval(pingT);ping();pingT=setInterval(ping,60000)}
+const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"الآن":m<60?"قبل "+m+" دقيقة":new Date(t).toLocaleString("ar-IQ")};
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  return new Promise((ok,no)=>{
+    const c=document.createElement("link");c.rel="stylesheet";c.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";document.head.appendChild(c);
+    const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);
+  });
+}
+function logUpd(fn){const l=ld("log",[]),e=l.find(x=>x.id===sess);if(e){fn(e);sv("log",l)}}
+function closeSess(how,g,force){logUpd(e=>{if(force||!e.out)e.out={t:new Date().toLocaleString("ar-IQ"),g:g||geo,how}})}
+addEventListener("pagehide",()=>{if(sess)closeSess("إغلاق الصفحة",geo)});
+addEventListener("pageshow",()=>{if(sess)logUpd(e=>{if(e.out&&e.out.how==="إغلاق الصفحة")e.out=null})});
+$("liveBtn").onclick=async()=>{
+  const o=$("liveOut");o.textContent="جارٍ جلب مواقع الموظفين…";
+  const url=sheetUrl();
+  if(!url){o.textContent="أدخل رابط Apps Script أولاً";return}
+  let rows;
+  try{const r=await fetch(url+(url.includes("?")?"&":"?")+"key="+encodeURIComponent(SHEET_KEY));rows=(await r.json()).rows||[]}
+  catch(e){o.textContent="تعذّر جلب المواقع. تأكد من الرابط ومن أن الصفحة غير محجوبة من الاتصال الخارجي (لا تعمل داخل Claude)";return}
+  if(!rows.length){o.textContent="لا توجد مواقع مباشرة بعد";return}
+  o.innerHTML='<div id="lmap" style="height:340px;border-radius:18px;overflow:hidden"></div><div id="llist" style="margin-top:10px"></div>';
+  rows.forEach(r=>{
+    const a=document.createElement("a");a.href="https://www.google.com/maps?q="+(+r.lat)+","+(+r.lng);a.target="_blank";a.rel="noopener";a.textContent=r.name||r.user;
+    const d=document.createElement("div");d.append(a," — ",ago(r.t));$("llist").appendChild(d);
+  });
+  try{await loadLeaflet()}catch(e){return}
+  const m=L.map("lmap");L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}).addTo(m);
+  const pts=rows.map(r=>{const el=document.createElement("span");el.textContent=r.name||r.user;L.marker([+r.lat,+r.lng]).addTo(m).bindTooltip(el,{permanent:true,direction:"top"});return [+r.lat,+r.lng]});
+  m.fitBounds(pts,{padding:[40,40],maxZoom:16});
+};
+
+/* Auth */
+function users(){const u=ld("users",null);if(u)return u;const d=[{name:"المدير",email:"",user:"admin",pass:"admin123",role:"admin"}];sv("users",d);return d}
+$("lb").onclick=()=>{
+  const u=users().find(x=>x.user===$("lu").value.trim()&&x.pass===$("lp").value);
+  if(!u){$("le").textContent="بيانات الدخول غير صحيحة";return}
+  me=u;$("le").textContent="";
+  const now=new Date(),id=Date.now();sess=id;
+  const l=ld("log",[]);l.unshift({id,n:u.name,u:u.user,day:now.toLocaleDateString("ar-IQ",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),tin:now.toLocaleTimeString("ar-IQ"),gin:geo,out:null});sv("log",l);
+  getPos().then(g=>{if(g){geo=g;logUpd(e=>e.gin=g)}});startPing();if(!editId)formStart=Date.now();
+  $("loginV").classList.add("hide");$("appV").classList.remove("hide");
+  document.querySelectorAll(".admin").forEach(b=>b.classList.toggle("hide",u.role!=="admin"));
+  if(geo){$("f-lat").value=geo.lat.toFixed(6);$("f-lng").value=geo.lng.toFixed(6)}
+  if(!$("trs").children.length)addT();
+  show("form");
+};
+$("out").onclick=async()=>{
+  const b=$("out");b.disabled=true;b.textContent="جارٍ الخروج…";
+  const g=await getPos(4000);
+  closeSess("تسجيل خروج",g||geo,true);
+  b.disabled=false;b.textContent="خروج";clearInterval(pingT);sess=null;me=null;
+  $("appV").classList.add("hide");$("loginV").classList.remove("hide");$("lp").value="";
+};
+
+$("getLoc").onclick=()=>{
+  const m=$("locMsg"),b=$("getLoc");
+  if(!navigator.geolocation){m.textContent="هذا الجهاز لا يدعم جلب الإحداثيات";return}
+  b.disabled=true;m.textContent="جارٍ جلب الإحداثيات…";
+  navigator.geolocation.getCurrentPosition(p=>{
+    $("f-lat").value=p.coords.latitude.toFixed(6);$("f-lng").value=p.coords.longitude.toFixed(6);
+    m.textContent="تم جلب الإحداثيات";b.disabled=false;
+  },er=>{
+    m.textContent=er.code===1?"تعذّر جلب الإحداثيات. إذا كان الإذن مفعّلاً عندك فهذه الصفحة محجوبة من الحصول عليها داخل التطبيق. انسخ الإحداثيات من خرائط جوجل (اضغط مطولاً على المكان) والصقها في خانة خط العرض.":"تعذّر جلب الإحداثيات، حاول مرة أخرى";b.disabled=false;
+  },{enableHighAccuracy:true,timeout:15000});
+};
+
+$("f-lat").addEventListener("input",()=>{const m=$("f-lat").value.match(/(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)/);if(m){$("f-lat").value=m[1];$("f-lng").value=m[2]}});
+
+/* Tabs */
+function show(t){
+  ["form","rec","log","usr"].forEach(x=>$("t-"+x).classList.toggle("hide",x!==t));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("g",b.dataset.t!==t));
+  if(t==="rec")renderRec();if(t==="log")renderLog();if(t==="usr"){renderUsers();$("sheetUrl").value=ld("sheetUrl","")}
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+
+/* Transformers & meters */
+const TTYPES=["أرضي","هوائي","كيوسك"],STAT=["جاهز للتنصيب","غير جاهز","ممتنع","مغلق"],MTYPES=["أحادي الطور","ثلاثي الطور","CT فرعي"];
+const INST=[["CT","CT — مقياس رئيسي واحد فقط"],["CT-M","CT-M — مقياس رئيسي للمراقبة ومقاييس فرعية"],["CT-B","CT-B — مقياس رئيسي ومقاييس فرعية"]];
+const opt=a=>a.map(x=>Array.isArray(x)?`<option value="${x[0]}">${x[1]}</option>`:`<option>${x}</option>`).join("");
+const capOpts=CAPS.map(c=>`<option value="${c}">${c} kVA</option>`).join("");
+const imgF=(lb,c)=>`<label>${lb}</label><input type="file" accept="image/*" class="${c}"><img class="pv ${c}-pv hide" alt="">`;
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(1,640/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};i.onerror=()=>res("");i.src=r.result};r.onerror=()=>res("");r.readAsDataURL(file)})}
+function bindImgs(root){root.querySelectorAll('input[type=file]').forEach(f=>f.onchange=async()=>{const pv=f.nextElementSibling;if(!f.files[0]){pv.src="";pv.classList.add("hide");return}const d=await shrink(f.files[0]);if(d){pv.src=d;pv.classList.remove("hide")}})}
+const pvSrc=(root,c)=>{const p=root.querySelector("."+c+"-pv");return p&&!p.classList.contains("hide")?p.src:""};
+
+function ask(msg){return new Promise(res=>{const o=document.createElement("div");o.id="ov";o.style.zIndex=60;o.innerHTML=`<div class="box"><h2>تأكيد الحذف</h2><p class="m">${msg}</p><div class="row"><button class="d" id="cy">حذف</button><button class="g" id="cn">إلغاء</button></div></div>`;document.body.appendChild(o);const f=v=>{o.remove();res(v)};o.querySelector("#cy").onclick=()=>f(true);o.querySelector("#cn").onclick=()=>f(false)})}
+function meterRow(tr){
+  const d=document.createElement("details");d.className="mt";d.open=true;
+  d.innerHTML=`<summary><span><b class="sn">مقياس جديد</b> <small class="sa"></small></span></summary>
+  <div class="row"><div><label>اسم المشترك</label><input class="m-sub"></div><div><label>الاسم التجاري</label><input class="m-biz"></div></div>
+  <div class="row"><div><label>رقم الحساب</label><input class="m-acc" inputmode="numeric"></div><div><label>الصنف</label><select class="m-cat">${opt(CATS)}</select></div></div>
+  <label>نوع المقياس</label><select class="m-type">${opt(MTYPES)}</select>
+  <div class="row"><div><label>رقم المقياس</label><input class="m-no" inputmode="numeric"></div><div><label>رقم المقياس الفعلي</label><input class="m-act" inputmode="numeric"></div></div>
+  ${imgF("صورة المقياس","m-img")}${imgF("صورة الفاتورة","m-bill")}
+  <button class="d m-del delb" type="button">حذف المقياس</button>`;
+  const up=()=>{d.querySelector(".sn").textContent=d.querySelector(".m-sub").value.trim()||"مقياس جديد";const a=d.querySelector(".m-acc").value.trim();d.querySelector(".sa").textContent=a?"· حساب "+a:""};
+  d.querySelector(".m-sub").oninput=up;d.querySelector(".m-acc").oninput=up;
+  d.querySelector(".m-del").onclick=async()=>{if(await ask("هل تريد حذف هذا المقياس؟")){d.remove();tr.upd()}};
+  bindImgs(d);return d;
+}
+function addT(){
+  const d=document.createElement("details");d.className="tr";d.open=true;
+  d.innerHTML=`<summary><b class="ts">⚡ محولة جديدة</b></summary>
+  <div class="row"><div><label>رقم المحولة</label><input class="t-no"></div><div><label>سعة المحولة</label><select class="t-cap">${capOpts}</select></div></div>
+  <div class="row"><div><label>نوع المحولة</label><select class="t-type">${opt(TTYPES)}</select></div><div><label>هل تحتاج تأهيل؟</label><select class="t-qual"><option>لا</option><option>نعم</option></select></div></div>
+  <label>ما الذي يحتاجه للتنصيب؟</label><input class="t-need">
+  <label>نوع التنصيب</label><select class="t-inst">${opt(INST)}</select>
+  <div class="row"><div><label>عدد الفروع</label><input class="t-br" readonly value="0"></div><div><label>حالة الموقع</label><select class="t-st">${opt(STAT)}</select></div></div>
+  ${imgF("صورة المحولة","t-img")}
+  <h3 style="margin-top:14px">المقاييس</h3><div class="ms"></div>
+  <button class="g t-am" type="button" style="margin-top:8px">+ مقياس</button>
+  <button class="d t-del delb" type="button">حذف المحولة</button>`;
+  d.upd=()=>{
+    d.querySelector(".ts").textContent="⚡ "+d.querySelector(".t-cap").value+" kVA — "+d.querySelector(".t-type").value;
+    d.querySelector(".t-br").value=d.querySelector(".t-inst").value==="CT"?0:d.querySelectorAll(".mt").length;
+  };
+  ["t-cap","t-type","t-inst"].forEach(c=>d.querySelector("."+c).onchange=d.upd);
+  d.querySelector(".t-am").onclick=()=>{d.querySelector(".ms").appendChild(meterRow(d));d.upd()};
+  d.querySelector(".t-del").onclick=async()=>{if(await ask("هل تريد حذف هذه المحولة بكل مقاييسها؟"))d.remove()};
+  d.querySelector(".ms").appendChild(meterRow(d));bindImgs(d);d.upd();
+  $("trs").appendChild(d);
+}
+$("addT").onclick=addT;
+
+function collect(){
+  const biz=$("f-biz").value.trim();
+  if(!biz){msg("أدخل الاسم التجاري",false);return null}
+  const q=(e,c)=>e.querySelector("."+c).value.trim();
+  const trs=[...document.querySelectorAll("#trs > .tr")].map(t=>({
+    no:q(t,"t-no"),cap:q(t,"t-cap"),type:q(t,"t-type"),qual:q(t,"t-qual"),need:q(t,"t-need"),inst:q(t,"t-inst"),br:q(t,"t-br"),st:q(t,"t-st"),img:pvSrc(t,"t-img"),
+    meters:[...t.querySelectorAll(".mt")].map(m=>({sub:q(m,"m-sub"),biz:q(m,"m-biz"),acc:q(m,"m-acc"),cat:q(m,"m-cat"),type:q(m,"m-type"),no:q(m,"m-no"),act:q(m,"m-act"),img:pvSrc(m,"m-img"),bill:pvSrc(m,"m-bill")}))
+  }));
+  if(trs.some(t=>t.meters.some(m=>!m.act))){msg("أدخل رقم المقياس الفعلي لكل مقياس",false);return null}
+  return {biz,own:$("f-own").value,ph:$("f-ph").value,city:$("f-city").value,lat:$("f-lat").value,lng:$("f-lng").value,trs};
+}
+let editId=null,formStart=Date.now();
+function msg(t,ok){const e=$("fe");e.style.color=ok?"#30d158":"#ff453a";e.textContent=t}
+function toast(t,ok=true){const e=document.createElement("div");e.className="toast";e.textContent=t;e.style.color=ok?"var(--tx)":"#ff453a";document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+function persist(rec){
+  const rs=ld("recs",[]),i=rs.findIndex(x=>x.id===rec.id);
+  if(i>=0)rs[i]=rec;else rs.unshift(rec);
+  try{localStorage.setItem("recs",JSON.stringify(rs));mem.recs=rs;return true}catch(e){return false}
+}
+function saveForm(){
+  const d=collect();if(!d)return null;
+  const old=editId&&ld("recs",[]).find(x=>x.id===editId);
+  const rec={...d,id:editId||Date.now(),by:old?old.by:me.user,t0:old?(old.t0||old.id):formStart,date:new Date().toLocaleString("ar-IQ"),sent:false};
+  if(!persist(rec)){msg("الذاكرة ممتلئة، احذف استمارات قديمة",false);return null}
+  editId=rec.id;return rec;
+}
+function resetForm(){editId=null;formStart=Date.now();["f-biz","f-own","f-ph","f-city"].forEach(i=>$(i).value="");$("trs").innerHTML="";addT()}
+const setv=(e,c,v)=>{const n=e.querySelector("."+c);if(n)n.value=v??""};
+const setimg=(e,c,s)=>{if(!s)return;const p=e.querySelector("."+c+"-pv");p.src=s;p.classList.remove("hide")};
+function loadForm(x){
+  editId=x.id;
+  [["f-biz","biz"],["f-own","own"],["f-ph","ph"],["f-city","city"],["f-lat","lat"],["f-lng","lng"]].forEach(([i,k])=>$(i).value=x[k]||"");
+  $("trs").innerHTML="";
+  x.trs.forEach(t=>{
+    addT();const d=$("trs").lastElementChild;
+    ["no","cap","type","qual","need","inst","st"].forEach(k=>setv(d,"t-"+k,t[k]));
+    setimg(d,"t-img",t.img);d.querySelector(".ms").innerHTML="";
+    t.meters.forEach(m=>{
+      const r=meterRow(d);d.querySelector(".ms").appendChild(r);
+      ["sub","biz","acc","cat","type","no","act"].forEach(k=>setv(r,"m-"+k,m[k]));
+      r.querySelector(".m-sub").dispatchEvent(new Event("input"));setimg(r,"m-img",m.img);setimg(r,"m-bill",m.bill);r.open=false;
+    });
+    d.upd();d.open=false;
+  });
+  if(!x.trs.length)addT();
+  show("form");msg("تم فتح الاستمارة للتعديل",true);
+}
+const HEAD=["رقم الحساب","اسم المشترك","الاسم التجاري","خط الطول","خط العرض","الصنف","نوع المقياس","سعة المحولة","رقم المقياس","رقم المقياس الفعلي","نوع المحولة","عدد الفروع","هل يحتاج تأهيل","ملاحظات التنصيب","حالة الموقع","اسم مالك الموقع","رقم هاتفه","اسم الموظف","الوقت بالدقيقة","صورة الفاتورة","صورة المقياس","صورة المحولة"];
+async function doSend(x,out){
+  const url=sheetUrl();
+  if(!url){out("لم يُضبط رابط Google Sheet بعد",false);return false}
+  const emp=(users().find(u=>u.user===x.by)||{}).name||x.by,mins=Math.round((Date.now()-(x.t0||x.id))/60000);
+  const rows=[];
+  x.trs.forEach(t=>(t.meters.length?t.meters:[{}]).forEach(m=>rows.push([m.acc||"",m.sub||"",m.biz||x.biz,x.lng,x.lat,m.cat||"",m.type||"",t.cap,m.no||"",m.act||"",t.type,t.br,t.qual,t.need||"",t.st,x.own||"",x.ph||"",emp,mins,m.bill||"",m.img||"",t.img||""])));
+  try{
+    await fetch(url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:SHEET_KEY,headers:HEAD,rows})});
+  }catch(e){out("تعذّر الإرسال: الاتصال بالخارج محجوب أو لا يوجد إنترنت",false);return false}
+  x.sent=true;persist(x);return true;
+}
+$("save").onclick=()=>{if(saveForm())msg("تم الحفظ في الجهاز ✓",true)};
+$("send").onclick=async()=>{
+  const rec=saveForm();if(!rec)return;
+  $("send").disabled=true;msg("جارٍ الإرسال…",true);
+  const ok=await doSend(rec,msg);$("send").disabled=false;
+  if(ok){resetForm();msg("تم الإرسال ✓",true)}
+};
+$("newF").onclick=()=>{resetForm();msg("",true)};
+$("sheetSave").onclick=()=>{sv("sheetUrl",$("sheetUrl").value.trim());toast("تم حفظ الرابط")};
+
+/* Lists */
+function renderRec(){
+  const r=ld("recs",[]).filter(x=>me.role==="admin"||(x.by===me.user&&!x.sent)),I=s=>s?`<img class="pv" src="${esc(s)}" alt="">`:"";
+  $("recList").innerHTML=r.length?r.map(x=>`<div class="tr" style="border-style:solid"><h3>${esc(x.biz)}</h3>
+  <div style="color:var(--mut);font-size:13px">${esc(x.own)} · ${esc(x.ph)} · ${esc(x.city)}<br>${esc(x.date)} — ${esc(x.by)}</div>
+  ${x.trs.map(t=>`<details class="tr"><summary><b>⚡ ${esc(t.cap)} kVA — ${esc(t.type||"")}</b></summary>
+    <div style="font-size:14px">رقم المحولة: ${esc(t.no)}<br>تحتاج تأهيل: ${esc(t.qual)}${t.need?" — "+esc(t.need):""}<br>نوع التنصيب: ${esc(t.inst)} · عدد الفروع: ${esc(t.br)}<br>حالة الموقع: ${esc(t.st)}</div>${I(t.img)}
+    ${t.meters.map(m=>`<details class="mt"><summary><span><b>${esc(m.sub||"—")}</b> <small>· حساب ${esc(m.acc)}</small></span></summary>
+      <div style="font-size:14px">الاسم التجاري: ${esc(m.biz)}<br>الصنف: ${esc(m.cat)} · النوع: ${esc(m.type)}<br>رقم المقياس: ${esc(m.no)} · الفعلي: ${esc(m.act)}</div>${I(m.img)}${I(m.bill)}</details>`).join("")}
+  </details>`).join("")}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><small style="color:var(--mut)">${x.sent?"✅ مُرسلة":"💾 محفوظة"}</small>${x.sent?"":`<button type="button" onclick="editRec(${x.id})">تعديل</button><button class="g" type="button" onclick="sendId(${x.id})">إرسال</button>`}<button class="d" type="button" onclick="delRec(${x.id})">حذف</button></div></div>`).join(""):'<p class="m">لا توجد استمارات بعد.</p>';
+}
+window.delRec=async id=>{if(await ask("هل تريد حذف هذه الاستمارة؟")){sv("recs",ld("recs",[]).filter(x=>x.id!==id));renderRec()}};
+window.editRec=id=>{const x=ld("recs",[]).find(r=>r.id===id);if(x)loadForm(x)};
+window.sendId=async id=>{const x=ld("recs",[]).find(r=>r.id===id);if(x&&await doSend(x,toast)){toast("تم الإرسال ✓");renderRec()}};
+window.liveMap=async()=>{
+  const w=window.open("","_blank");
+  const g=await getPos(10000);
+  if(!g){if(w)w.close();toast("تعذّر جلب الإحداثيات المباشرة",false);return}
+  const u=`https://www.google.com/maps?q=${g.lat},${g.lng}`;
+  if(w)w.location.href=u;else location.href=u;
+};
+const gl=g=>g?`<a href="https://www.google.com/maps?q=${Number(g.lat)},${Number(g.lng)}" target="_blank" rel="noopener">${Number(g.lat).toFixed(5)}, ${Number(g.lng).toFixed(5)}</a>`:"—";
+function renderLog(){$("logB").innerHTML=ld("log",[]).map(l=>`<tr><td>${esc(l.n)} (${esc(l.u)})</td><td>${esc(l.day||"")}</td><td>${esc(l.tin||l.t)}</td><td>${gl(l.gin||l.g)}</td><td>${l.out?esc(l.out.t)+"<br><small>"+esc(l.out.how)+"</small>":"—"}</td><td>${l.out?gl(l.out.g):"—"}<br><button class="g" type="button" style="padding:5px 12px;margin-top:4px" onclick="liveMap()">📍 مباشر</button></td></tr>`).join("")}
+function renderUsers(){
+  $("uB").innerHTML=users().map((u,i)=>`<tr><td>${esc(u.name)}</td><td>${esc(u.user)}</td><td>${u.role==="admin"?"مدير":"موظف"}</td><td>${u.user==="admin"?"":`<button class="d" onclick="delU(${i})">حذف</button>`}</td></tr>`).join("");
+}
+window.delU=i=>{const u=users();u.splice(i,1);sv("users",u);renderUsers()};
+$("uAdd").onclick=()=>{
+  const n=$("u-n").value.trim(),un=$("u-u").value.trim(),p=$("u-p").value;
+  if(!n||!un||!p){$("ue").textContent="أكمل الحقول المطلوبة";return}
+  const u=users();if(u.some(x=>x.user===un)){$("ue").textContent="اسم المستخدم مستخدم مسبقاً";return}
+  u.push({name:n,email:$("u-e").value.trim(),user:un,pass:p,role:$("u-r").value});sv("users",u);
+  ["u-n","u-e","u-u","u-p"].forEach(i=>$(i).value="");$("ue").textContent="";renderUsers();
+};
+</script>
+</body>
+</html>
